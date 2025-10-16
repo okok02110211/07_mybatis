@@ -18,7 +18,7 @@ public class Template {
     public static SqlSession getSqlSession() {
 
         if(sqlSessionFactory == null) {
-            String resource = "mybatis-config.xml";
+            String resource = "com/ohgiraffers/section01/xmlconfig/mybatis-config.xml";
             try {
                 InputStream inputStream = Resources.getResourceAsStream(resource);
                 /* SqlSessionFactoryBuilder : SqlSessionFactory 생성 후 유지할 필요가 없으므로
