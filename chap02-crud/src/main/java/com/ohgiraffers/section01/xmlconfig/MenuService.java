@@ -25,7 +25,13 @@ public class MenuService {
     }
 
     public MenuDTO selectMenuByMenuCode(int menuCode) {
-        return null;
+        SqlSession sqlSession = getSqlSession();
+
+        MenuDTO menu = menuDAO.selectMenuByMenuCode(sqlSession, menuCode);
+
+        sqlSession.close();
+
+        return menu;
     }
 
     public boolean registMenu(MenuDTO menu) {
