@@ -1,0 +1,42 @@
+package com.ohgiraffres.section01.xml;
+
+import java.util.Scanner;
+
+public class Application {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        do {
+            System.out.println("==== 마이바티스 동적 쿼리 =====");
+            System.out.println("1. if");
+            System.out.println("2. choose");
+            System.out.println("3. foreach");
+            System.out.println("4. trim");
+            System.out.println("9. 종료");
+            System.out.print("메뉴 선택 : ");
+            int no = sc.nextInt();
+            switch (no) {
+                case 1 : ifSubMenu(); break;
+                case 9 :
+                    System.out.println("프로그램을 종료합니다."); return;
+            }
+        } while(true);
+
+    }
+
+    private static void ifSubMenu() {
+        Scanner sc = new Scanner(System.in);
+        do {
+            System.out.println("===== if 서브 메뉴 =====");
+            System.out.println("1. 원하는 금액대에 적합한 추천 메뉴 목록 보여주기");
+            System.out.println("2. 메뉴 이름 또는 카테고리명으로 검색하여 메뉴 목록 보여주기");
+            System.out.println("9. 이전 메뉴로");
+            int no = sc.nextInt();
+
+            switch (no) {
+                case 1 : break;
+                case 2 : break;
+                case 9 : return;
+            }
+        } while(true);
+    }
+}
