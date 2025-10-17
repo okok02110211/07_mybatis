@@ -35,7 +35,19 @@ public class MenuService {
     }
 
     public boolean registMenu(MenuDTO menu) {
-        return false;
+        SqlSession sqlSession = getSqlSession();
+
+        int result = menuDAO.insertMenu(sqlSession, menu);
+
+        if(result > 0) {
+            sqlSession.commit();
+        } else {
+            sqlSession.rollback();
+        }
+
+        sqlSession.close();
+
+        return result > 0;
     }
 
     public boolean modifyMenu(MenuDTO menu) {

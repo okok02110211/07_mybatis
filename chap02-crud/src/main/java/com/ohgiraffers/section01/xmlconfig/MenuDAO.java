@@ -14,4 +14,8 @@ public class MenuDAO {
         // 메소드의 두번째 인수로 SQL 구문 수행 시 필요한 객체 전달
         return sqlSession.selectOne("MenuMapper.selectMenuByMenuCode", menuCode);
     }
+
+    public int insertMenu(SqlSession sqlSession, MenuDTO menu) {
+        return sqlSession.insert("MenuMapper.insertMenu", menu);
+    }
 }
