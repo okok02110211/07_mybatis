@@ -1,5 +1,7 @@
 package com.ohgiraffers.section01.xml;
 
+import com.ohgiraffers.common.SearchCriteria;
+
 import java.util.Scanner;
 
 public class Application {
@@ -36,10 +38,19 @@ public class Application {
 
             switch (no) {
                 case 1 : menuService.selectMenuByPrice(inputPrice()); break;
-                case 2 : break;
+                case 2 : menuService.searchMenu(inputSearchCriteria()); break;
                 case 9 : return;
             }
         } while(true);
+    }
+
+    private static SearchCriteria inputSearchCriteria() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("검색하실 기준 입력(name or category) : ");
+        String condition = sc.nextLine();
+        System.out.print("검색하실 키워드 입력 : ");
+        String value = sc.nextLine();
+        return new SearchCriteria(condition, value);
     }
 
     private static int inputPrice() {

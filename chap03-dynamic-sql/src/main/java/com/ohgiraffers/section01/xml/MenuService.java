@@ -1,6 +1,7 @@
 package com.ohgiraffers.section01.xml;
 
 import com.ohgiraffers.common.MenuDTO;
+import com.ohgiraffers.common.SearchCriteria;
 import org.apache.ibatis.session.SqlSession;
 
 import java.util.HashMap;
@@ -19,6 +20,20 @@ public class MenuService {
         Map<String, Integer> map = new HashMap<>();
         map.put("price", price);
         List<MenuDTO> menuList = dynamicSqlMapper.selectMenuByPrice(map);
+
+        if(menuList != null && !menuList.isEmpty()) {
+            menuList.forEach(System.out::println);
+        } else {
+            System.out.println("검색 결과가 존재하지 않습니다.");
+        }
+
+        sqlSession.close();
+    }
+
+    public void searchMenu(SearchCriteria searchCriteria) {
+        SqlSession sqlSession = getSqlSession();
+        DynamicSqlMapper dynamicSqlMapper = sqlSession.getMapper(DynamicSqlMapper.class);
+        List<MenuDTO> menuList = dynamicSqlMapper.searchMenu(searchCriteria);
 
         if(menuList != null && !menuList.isEmpty()) {
             menuList.forEach(System.out::println);

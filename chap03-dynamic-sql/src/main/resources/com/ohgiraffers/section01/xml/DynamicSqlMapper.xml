@@ -28,4 +28,24 @@
       </if>
       ORDER BY menu_code
   </select>
+    <select id="searchMenu" resultType="com.ohgiraffers.common.MenuDTO">
+        SELECT
+               menu_code
+             , menu_name
+             , menu_price
+             , category_code
+             , orderable_status
+          FROM tbl_menu
+        <if test="condition == 'category'">
+            JOIN tbl_category USING (category_code)
+        </if>
+         WHERE orderable_status = 'Y'
+        <if test="condition == 'name'">
+            AND menu_name LIKE CONCAT('%', #{ value }, '%')
+        </if>
+        <if test="condition == 'category'">
+            AND category_name LIKE CONCAT('%', #{ value }, '%')
+        </if>
+        ORDER BY menu_code
+    </select>
 </mapper>
