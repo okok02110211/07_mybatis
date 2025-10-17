@@ -48,4 +48,26 @@
         </if>
         ORDER BY menu_code
     </select>
+    <select id="selectMenuSupCategory" resultType="com.ohgiraffers.common.MenuDTO">
+        SELECT
+               menu_code
+             , menu_name
+             , menu_price
+             , category_code
+             , orderable_status
+          FROM tbl_menu
+         WHERE orderable_status = 'Y'
+        <choose>
+            <when test="value == '식사'">
+                AND category_code IN (4, 5, 6, 7)
+            </when>
+            <when test="value == '음료'">
+                AND category_code IN (8, 9, 10)
+            </when>
+            <otherwise>
+                AND category_code IN (11, 12)
+            </otherwise>
+        </choose>
+        ORDER BY menu_code
+    </select>
 </mapper>
