@@ -52,11 +52,35 @@ public class MenuService {
 
     /* 메소드 명, statement id : updateMenu */
     public boolean modifyMenu(MenuDTO menu) {
-        return false;
+        SqlSession sqlSession = getSqlSession();
+
+        int result = menuDAO.updateMenu(sqlSession, menu);
+
+        if(result > 0) {
+            sqlSession.commit();
+        } else {
+            sqlSession.rollback();
+        }
+
+        sqlSession.close();
+
+        return result > 0;
     }
 
     /* 메소드 명, statement id : deleteMenu */
     public boolean deleteMenu(int menuCode) {
-        return false;
+        SqlSession sqlSession = getSqlSession();
+
+        int result = menuDAO.deleteMenu(sqlSession, menuCode);
+
+        if(result > 0) {
+            sqlSession.commit();
+        } else {
+            sqlSession.rollback();
+        }
+
+        sqlSession.close();
+
+        return result > 0;
     }
 }

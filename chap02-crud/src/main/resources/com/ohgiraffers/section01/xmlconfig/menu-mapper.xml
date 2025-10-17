@@ -54,7 +54,19 @@
         VALUES (#{ menuName }, #{ menuPrice }, #{ categoryCode }, 'Y')
     </insert>
 
+    <update id="updateMenu" parameterType="MenuDTO">
+        UPDATE tbl_menu
+           SET menu_name = #{ menuName }
+             , menu_price = #{ menuPrice }
+             , category_code = #{ categoryCode }
+         WHERE menu_code = #{ menuCode }
+    </update>
 
+    <delete id="deleteMenu" parameterType="_int">
+        DELETE
+          FROM tbl_menu
+         WHERE menu_code = #{ menuCode }
+    </delete>
 
 
 
