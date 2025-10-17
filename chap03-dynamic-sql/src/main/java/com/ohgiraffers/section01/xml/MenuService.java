@@ -1,0 +1,23 @@
+package com.ohgiraffers.section01.xml;
+
+import com.ohgiraffers.common.MenuDTO;
+import org.apache.ibatis.session.SqlSession;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static com.ohgiraffers.common.Template.getSqlSession;
+
+public class MenuService {
+    public void selectMenuByPrice(int price) {
+        SqlSession sqlSession = getSqlSession();
+        DynamicSqlMapper dynamicSqlMapper = sqlSession.getMapper(DynamicSqlMapper.class);
+        /* 기본 자로형의 변수명으로는 if문의 조건에서 값을 비교할 수 없다.
+        * Map에 기본 자료형 값을 담아 전달한다.
+        * Map의 key 값, DTO 객체의 필드값이 구분을 위해 활용된다. */
+        Map<String, Integer> map = new HashMap<>();
+        map.put("price", price);
+        List<MenuDTO> menuList = dynamicSqlMapper.selectMenuByPrice(map);
+    }
+}

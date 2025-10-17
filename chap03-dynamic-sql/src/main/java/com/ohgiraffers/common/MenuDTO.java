@@ -1,4 +1,4 @@
-package com.ohgiraffres.common;
+package com.ohgiraffers.common;
 
 public class MenuDTO {
 

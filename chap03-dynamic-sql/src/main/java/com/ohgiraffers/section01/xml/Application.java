@@ -1,4 +1,4 @@
-package com.ohgiraffres.section01.xml;
+package com.ohgiraffers.section01.xml;
 
 import java.util.Scanner;
 
@@ -25,6 +25,7 @@ public class Application {
 
     private static void ifSubMenu() {
         Scanner sc = new Scanner(System.in);
+        MenuService menuService = new MenuService();
         do {
             System.out.println("===== if 서브 메뉴 =====");
             System.out.println("1. 원하는 금액대에 적합한 추천 메뉴 목록 보여주기");
@@ -33,10 +34,17 @@ public class Application {
             int no = sc.nextInt();
 
             switch (no) {
-                case 1 : break;
+                case 1 : menuService.selectMenuByPrice(inputPrice()); break;
                 case 2 : break;
                 case 9 : return;
             }
         } while(true);
+    }
+
+    private static int inputPrice() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("검색하실 가격의 최대 금액 입력 : ");
+        int price = sc.nextInt();
+        return price;
     }
 }
