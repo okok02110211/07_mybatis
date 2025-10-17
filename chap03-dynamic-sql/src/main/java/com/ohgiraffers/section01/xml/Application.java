@@ -42,10 +42,27 @@ public class Application {
 
             switch (no) {
                 case 1 : menuService.searchMenuByNameOrCategory(inputSearchCriteriaMap()); break;
-                case 2 : break;
+                case 2 : menuService.modifyMenu(inputChangeInfo()); break;
                 case 9 : return;
             }
         } while(true);
+    }
+
+    private static Map<String, Object> inputChangeInfo() {
+        Scanner sc = new Scanner(System.in);
+        Map<String, Object> criteria = new HashMap<>();
+        System.out.print("변경할 메뉴 코드 입력 : ");
+        int menuCode = sc.nextInt();
+        sc.nextLine();
+        System.out.print("변경할 메뉴 이름 입력 : ");
+        String menuName = sc.nextLine();
+        System.out.print("변경할 카테고리 코드 입력 : ");
+        int categoryCode = sc.nextInt();
+
+        criteria.put("menuCode", menuCode);
+        criteria.put("menuName", menuName);
+        criteria.put("categoryCode", categoryCode);
+        return criteria;
     }
 
     private static Map<String, Object> inputSearchCriteriaMap() {
