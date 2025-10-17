@@ -3,6 +3,8 @@ package com.ohgiraffers.section01.xml;
 import com.ohgiraffers.common.SearchCriteria;
 
 import java.util.Scanner;
+import java.util.Set;
+import java.util.TreeSet;
 
 public class Application {
     public static void main(String[] args) {
@@ -19,11 +21,39 @@ public class Application {
             switch (no) {
                 case 1 : ifSubMenu(); break;
                 case 2 : chooseSubMenu(); break;
+                case 3 : forEachSubMenu(); break;
                 case 9 :
                     System.out.println("프로그램을 종료합니다."); return;
             }
         } while(true);
 
+    }
+
+    private static void forEachSubMenu() {
+        Scanner sc = new Scanner(System.in);
+        MenuService menuService = new MenuService();
+        do {
+            System.out.println("===== forEach 서브 메뉴 =====");
+            System.out.println("1. 랜덤한 메뉴 5개 추출해서 조회하기");
+            System.out.println("9. 이전 메뉴로");
+            System.out.print("메뉴 선택 : ");
+            int no = sc.nextInt();
+
+            switch (no) {
+                case 1 : menuService.searchMenuByRandomMenuCode(createRandomMenuCodeList()); break;
+                case 9 : return;
+            }
+        } while(true);
+    }
+
+    private static Set<Integer> createRandomMenuCodeList() {
+        Set<Integer> set = new TreeSet<>();
+        while(set.size() < 5) {
+            /* 메뉴 번호 1 ~ 21 까지로 가정 */
+            int temp = (int) (Math.random() * 21) + 1;
+            set.add(temp);
+        }
+        return set;
     }
 
     private static void chooseSubMenu() {

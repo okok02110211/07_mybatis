@@ -70,4 +70,28 @@
         </choose>
         ORDER BY menu_code
     </select>
+
+    <select id="searchMenuByRandomMenuCode" resultType="com.ohgiraffers.common.MenuDTO">
+        SELECT
+                menu_code
+                , menu_name
+                , menu_price
+                , category_code
+                , orderable_status
+          FROM tbl_menu
+         WHERE menu_code IN
+        <foreach collection="randomMenuCodeList" item="menuCode" open="(" separator="," close=")">
+            #{ menuCode }
+        </foreach>
+    </select>
+
+
+
+
+
+
+
+
+
+
 </mapper>
