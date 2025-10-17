@@ -50,10 +50,12 @@ public class MenuService {
         return result > 0;
     }
 
+    /* 메소드 명, statement id : updateMenu */
     public boolean modifyMenu(MenuDTO menu) {
         return false;
     }
 
+    /* 메소드 명, statement id : deleteMenu */
     public boolean deleteMenu(int menuCode) {
         return false;
     }
