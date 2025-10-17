@@ -19,5 +19,13 @@ public class MenuService {
         Map<String, Integer> map = new HashMap<>();
         map.put("price", price);
         List<MenuDTO> menuList = dynamicSqlMapper.selectMenuByPrice(map);
+
+        if(menuList != null && !menuList.isEmpty()) {
+            menuList.forEach(System.out::println);
+        } else {
+            System.out.println("검색 결과가 존재하지 않습니다.");
+        }
+
+        sqlSession.close();
     }
 }
