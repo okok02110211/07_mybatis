@@ -74,4 +74,18 @@ public class MenuService {
 
         sqlSession.close();
     }
+
+    public void searchMenuByNameOrCategory(Map<String, Object> criteria) {
+        SqlSession sqlSession = getSqlSession();
+        DynamicSqlMapper dynamicSqlMapper = sqlSession.getMapper(DynamicSqlMapper.class);
+        List<MenuDTO> menuList = dynamicSqlMapper.searchMenuByNameOrCategory(criteria);
+
+        if(menuList != null && !menuList.isEmpty()) {
+            menuList.forEach(System.out::println);
+        } else {
+            System.out.println("검색 결과가 존재하지 않습니다.");
+        }
+
+        sqlSession.close();
+    }
 }

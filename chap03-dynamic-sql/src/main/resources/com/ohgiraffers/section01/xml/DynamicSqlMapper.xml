@@ -85,6 +85,47 @@
         </foreach>
     </select>
 
+    <select id="searchMenuByNameOrCategory" resultType="com.ohgiraffers.common.MenuDTO">
+        SELECT
+                menu_code
+                , menu_name
+                , menu_price
+                , category_code
+                , orderable_status
+          FROM tbl_menu
+        <!--
+            문제 상황 : 전달 되는 값에 따라 where 문자만 남거나 and 문자로 시작하는 등의
+            구문 오류가 발생할 수 있다.
+        <if test="nameValue != null">
+            WHERE menu_name LIKE CONCAT('%', #{ nameValue }, '%')
+        </if>
+        <if test="categoryValue != null">
+            AND categoryCode = #{ categoryValue }
+        </if>
+        -->
+        <!--
+            해결 방법 1. <where> 태그 사용
+        -->
+<!--        <where>
+            <if test="nameValue != null">
+                menu_name LIKE CONCAT('%', #{ nameValue }, '%')
+            </if>
+            <if test="categoryValue != null">
+                AND category_code = #{ categoryValue }
+            </if>
+        </where>-->
+        <!--
+            해결 방법 2. <trim> 태그 사용
+        -->
+        <trim prefix="WHERE" prefixOverrides="AND | OR">
+            <if test="nameValue != null">
+                menu_name LIKE CONCAT('%', #{ nameValue }, '%')
+            </if>
+            <if test="categoryValue != null">
+                AND category_code = #{ categoryValue }
+            </if>
+        </trim>
+    </select>
 
 
 
