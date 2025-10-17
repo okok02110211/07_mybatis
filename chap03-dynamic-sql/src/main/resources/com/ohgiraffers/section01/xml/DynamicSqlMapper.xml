@@ -127,7 +127,42 @@
         </trim>
     </select>
 
-
+    <update id="updateMenu">
+        UPDATE tbl_menu
+            <!--
+            문제 상황 : SET 구문이 남거나 , 가 앞뒤로 붙어 구문 오류가 발생할 수 있다.
+           SET
+            <if test="menuName != null and menuName != ''">
+                menu_name = #{ menuName },
+            </if>
+            <if test="categoryCode != null and categoryCode gt 0">
+                category_code = #{ categoryCode }
+            </if>
+             -->
+        <!--
+            해결 방법 1. <set> 태그 사용
+        -->
+<!--        <set>
+            <if test="menuName != null and menuName != ''">
+                menu_name = #{ menuName },
+            </if>
+            <if test="categoryCode != null and categoryCode gt 0">
+                category_code = #{ categoryCode }
+            </if>
+        </set>-->
+        <!--
+            해결 방법 2. <trim> 태그 사용
+        -->
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="menuName != null and menuName != ''">
+                menu_name = #{ menuName },
+            </if>
+            <if test="categoryCode != null and categoryCode gt 0">
+                category_code = #{ categoryCode }
+            </if>
+        </trim>
+        WHERE menu_code = #{ menuCode }
+    </update>
 
 
 
