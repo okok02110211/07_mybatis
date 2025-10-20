@@ -21,4 +21,19 @@ public class ElementService {
 
         sqlSession.close();
     }
+
+    public void selectResultMapAssociationTest() {
+        SqlSession sqlSession = getSqlSession();
+        ElementMapper mapper = sqlSession.getMapper(ElementMapper.class);
+
+        List<MenuAndCategoryDTO> menuList = mapper.selectResultMapAssociationTest();
+
+        if(menuList != null && !menuList.isEmpty()) {
+            menuList.forEach(System.out::println);
+        } else {
+            System.out.println("조회 결과 없음");
+        }
+
+        sqlSession.close();
+    }
 }
