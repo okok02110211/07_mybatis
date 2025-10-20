@@ -5,14 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="009cfefe-2d47-4ce6-8a80-b0de040b2029" name="변경" comment="">
-      <change afterPath="$PROJECT_DIR$/../chap04-mapper-element/.idea/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../chap04-mapper-element/.idea/gradle.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../chap04-mapper-element/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../chap04-mapper-element/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../chap04-mapper-element/src/main/java/com/ohgiraffers/common/Template.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../chap04-mapper-element/src/main/resources/com/ohgiraffers/section01/xml/DynamicSqlMapper.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../chap04-mapper-element/src/main/resources/config/connection-info.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/../chap04-mapper-element/src/main/resources/config/mybatis-config.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,7 +48,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/lecture/07_mybatis/chap03-dynamic-sql/src/main/resources/com/ohgiraffres/section01/xml",
+    "last_opened_file_path": "C:/lecture/07_mybatis/chap03-dynamic-sql",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -131,6 +124,7 @@
       <updated>1760667361783</updated>
       <workItem from="1760667363173" duration="12361000" />
       <workItem from="1760917315570" duration="5998000" />
+      <workItem from="1760925420422" duration="188000" />
     </task>
     <servers />
   </component>

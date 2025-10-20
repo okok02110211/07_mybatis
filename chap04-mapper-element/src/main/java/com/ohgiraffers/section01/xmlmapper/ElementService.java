@@ -2,11 +2,23 @@ package com.ohgiraffers.section01.xmlmapper;
 
 import org.apache.ibatis.session.SqlSession;
 
+import java.util.List;
+
 import static com.ohgiraffers.common.Template.getSqlSession;
 
 public class ElementService {
     public void selectResultMapTest() {
         SqlSession sqlSession = getSqlSession();
         ElementMapper mapper = sqlSession.getMapper(ElementMapper.class);
+
+        List<MenuDTO> menuList = mapper.selectResultMap();
+
+        if(menuList != null && !menuList.isEmpty()) {
+            menuList.forEach(System.out::println);
+        } else {
+            System.out.println("조회 결과 없음");
+        }
+
+        sqlSession.close();
     }
 }
