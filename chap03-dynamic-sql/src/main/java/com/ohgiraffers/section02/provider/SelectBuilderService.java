@@ -25,6 +25,17 @@ public class SelectBuilderService {
     }
 
     public void testDynamicStatement(SearchCriteria searchCriteria) {
+        SqlSession sqlSession = getSqlSession();
+        SelectBuilderMapper mapper = sqlSession.getMapper(SelectBuilderMapper.class);
 
+        List<MenuDTO> menuList = mapper.searchMenuByNameOrCategory(searchCriteria);
+
+        if(menuList != null && !menuList.isEmpty()) {
+            menuList.forEach(System.out::println);
+        } else {
+            System.out.println("조회 결과가 존재하지 않습니다.");
+        }
+
+        sqlSession.close();
     }
 }
