@@ -35,7 +35,6 @@ public class SelectBuilderProvider {
                     , "menu_name LIKE CONCAT('%', #{ value }, '%')"
             );
         }
-        System.out.println(sql.toString());
         return sql.toString();
     }
 }

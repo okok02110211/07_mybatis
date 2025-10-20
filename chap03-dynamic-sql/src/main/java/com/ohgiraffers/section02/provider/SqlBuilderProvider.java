@@ -14,4 +14,37 @@ public class SqlBuilderProvider {
                 .VALUES("orderable_status", "#{ orderableStatus }")
                 .toString();
     }
+
+    public String updateMenu(MenuDTO menuDTO) {
+        SQL sql = new SQL();
+        sql.UPDATE("tbl_menu");
+
+        if(menuDTO.getMenuName() != null && !menuDTO.getMenuName().isBlank()) {
+            sql.SET("menu_name = #{ menuName }");
+        }
+
+        if(menuDTO.getOrderableStatus() != null && !menuDTO.getOrderableStatus().isBlank()) {
+            sql.SET("orderable_status = #{ orderableStatus }");
+        }
+
+        if(menuDTO.getCategoryCode() > 0) {
+            sql.SET("category_code = #{ categoryCode }");
+        }
+
+        if(menuDTO.getMenuPrice() > 0) {
+            sql.SET("menu_price = #{ menuPrice }");
+        }
+
+        sql.WHERE("menu_code = #{ menuCode }");
+
+        return sql.toString();
+    }
+
+    public String deleteMenu(int menuCode) {
+        System.out.println("menuCode =" + menuCode);
+        SQL sql = new SQL();
+        sql.DELETE_FROM("tbl_menu")
+                .WHERE("menu_code = #{ menuCode }");
+        return sql.toString();
+    }
 }
