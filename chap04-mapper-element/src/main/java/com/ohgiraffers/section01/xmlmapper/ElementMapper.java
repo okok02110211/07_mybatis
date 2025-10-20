@@ -6,4 +6,6 @@ public interface ElementMapper {
     List<MenuDTO> selectResultMap();
 
     List<MenuAndCategoryDTO> selectResultMapAssociationTest();
+
+    List<CategoryAndMenuDTO> selectResultMapCollectionTest();
 }

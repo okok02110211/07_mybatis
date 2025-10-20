@@ -36,4 +36,19 @@ public class ElementService {
 
         sqlSession.close();
     }
+
+    public void selectResultMapCollectionTest() {
+        SqlSession sqlSession = getSqlSession();
+        ElementMapper mapper = sqlSession.getMapper(ElementMapper.class);
+
+        List<CategoryAndMenuDTO> categoryList = mapper.selectResultMapCollectionTest();
+
+        if(categoryList != null && !categoryList.isEmpty()) {
+            categoryList.forEach(System.out::println);
+        } else {
+            System.out.println("조회 결과 없음");
+        }
+
+        sqlSession.close();
+    }
 }

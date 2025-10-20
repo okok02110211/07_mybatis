@@ -17,7 +17,7 @@ public class Application {
             switch (no) {
                 case 1 : elementService.selectResultMapTest(); break;
                 case 2 : elementService.selectResultMapAssociationTest(); break;
-                case 3 : break;
+                case 3 : elementService.selectResultMapCollectionTest(); break;
                 default:
                     System.out.println("잘못 된 번호 입력");
             }

@@ -75,4 +75,19 @@
          ORDER BY a.menu_code
     </select>
 
+    <select id="selectResultMapCollectionTest">
+        SELECT
+               a.category_code
+             , a.category_name
+             , a.ref_category_code
+             , b.menu_code
+             , b.menu_name
+             , b.menu_price
+             , b.orderable_status
+          FROM tbl_category a
+          LEFT JOIN tbl_menu b ON (a.category_code = b.category_code)
+         WHERE b.orderable_status = 'Y'
+         ORDER BY a.category_code
+    </select>
+
 </mapper>
