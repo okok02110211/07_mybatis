@@ -1,5 +1,7 @@
 package com.ohgiraffers.springmybatis.config;
 
+import com.ohgiraffers.springmybatis.section01.factorybean.MenuDTO;
+import com.ohgiraffers.springmybatis.section01.factorybean.MenuMapper;
 import com.zaxxer.hikari.HikariDataSource;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.mybatis.spring.SqlSessionFactoryBean;
@@ -51,6 +53,8 @@ public class MyBatisConfig {
         org.apache.ibatis.session.Configuration configuration
                 = new org.apache.ibatis.session.Configuration();
         configuration.setMapUnderscoreToCamelCase(true);
+        configuration.getTypeAliasRegistry().registerAlias("MenuDTO", MenuDTO.class);
+        configuration.addMapper(MenuMapper.class);
 
         SqlSessionFactoryBean sqlSessionFactoryBean = new SqlSessionFactoryBean();
         sqlSessionFactoryBean.setDataSource(dataSource());
