@@ -16,5 +16,5 @@ public interface SqlBuilderMapper {
 
     /* @Param 어노테이션을 통해 전달 파라미터의 이름을 설정할 수 있다. */
     @DeleteProvider(type=SqlBuilderProvider.class, method="deleteMenu")
-    int deleteMenu(@Param("menuCode") int menuCode);
+    int deleteMenu(int menuCode);
 }
